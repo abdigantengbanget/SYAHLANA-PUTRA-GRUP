@@ -34,5 +34,11 @@ Route::post('/testimoni', [TestimonialController::class, 'store'])->name('testim
 Route::delete('/testimoni/{id}', [TestimonialController::class, 'destroy'])->name('testimoni.destroy');
 
 
+// Tambahkan ini sementara di web.php
+Route::get('/clear', function() {
+    Artisan::call('view:clear');
+    Artisan::call('cache:clear');
+    return "Cache dibersihkan!";
+});
 // --- AUTHENTICATION (Opsional) ---
 // require __DIR__.'/auth.php';
