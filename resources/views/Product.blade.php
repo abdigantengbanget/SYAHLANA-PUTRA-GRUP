@@ -150,14 +150,14 @@
             const formattedPrice = formatter.format(selectedPrice).replace('IDR', 'Rp');
             priceDisplay.innerText = formattedPrice;
 
-            // Template Pesan WA
+            // Template Pesan WA (Perbaikan di sini)
             const msg = `Halo Syahlana Putra Group, saya ingin memesan:\n\n` + 
-                        `*Nama*: \n` +
-                        `*Alamat*:\n ` +
                         `*Produk:* ${productName}\n` +
                         `*Ukuran:* ${selectedSize}\n` +
                         `*Harga:* ${formattedPrice}\n\n` +
-                        `*Data Pemesan:*\n`;
+                        `*Data Pemesan:*\n` +
+                        `*Nama:* \n` +
+                        `*Alamat:* `;
             
             waBtn.href = "https://wa.me/628817135280?text=" + encodeURIComponent(msg);
         }
@@ -166,6 +166,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('[id^="size-select-"]').forEach(el => {
                 const id = el.id.split('-').pop();
+                // Ambil nama produk dari elemen h5 di dalam card yang sama
                 const productName = el.closest('.card').querySelector('h5').innerText;
                 updatePrice(id, productName);
             });
